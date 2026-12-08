@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for Sakshi 💌</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #f9e9ef;
+  color: #78465d;
+  overflow: hidden;
+}
+
+.slider {
+  display: flex;
+  width: 200vw;
+  min-height: 100vh;
+  transition: transform 1s cubic-bezier(.7,0,.2,1);
+}
+
+.page {
+  width: 100vw;
+  min-height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  overflow-y: auto;
+}
+
+.page-content {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+}
+
+.small {
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 25px;
+  color: #bb7794;
+}
+
+h1 {
+  font-size: clamp(32px, 8vw, 43px);
+  margin-bottom: 15px;
+  font-weight: normal;
+}
+
+.subtitle {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.envelope {
+  font-size: 95px;
+  margin: 25px 0;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  max-width: 290px;
+  margin: auto;
+}
+
+button {
+  border: 1px solid #e5b7c9;
+  background: #fff8fb;
+  color: #995b76;
+  padding: 16px;
+  border-radius: 40px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #e9b5ca;
+  color: white;
+  transform: scale(1.04);
+}
+
+#timeline {
+  background: #fff7fa;
+}
+
+.timeline-heading {
+  margin-bottom: 35px;
+}
+
+.timeline-heading h1 {
+  font-size: 32px;
+}
+
+.timeline {
+  position: relative;
+  padding: 5px 0 20px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e5b2c7;
+}
+
+.memory {
+  position: relative;
+  margin: 0 0 35px;
+  padding-left: 52px;
+  text-align: left;
+}
+
+.dot {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #d58ba8;
+  border: 3px solid #fff7fa;
+}
+
+.date {
+  font-size: 12px;
+  color: #b57992;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.photo {
+  height: 190px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#f4d4e0,#e9b8cd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  border: 7px solid white;
+  box-shadow: 0 5px 18px #a65b7620;
+  margin-bottom: 12px;
+}
+
+.memory h3 {
+  font-size: 19px;
+  font-weight: normal;
+  margin-bottom: 6px;
+}
+
+.memory p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer {
+  padding: 15px;
+  font-size: 12px;
+  color: #b57992;
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider" id="slider">
+
+  <!-- PAGE ONE: THE LETTER -->
+
+  <section class="page">
+    <div class="page-content">
+
+      <div class="small">✦ A LITTLE SOMETHING FOR YOU ✦</div>
+
+      <h1>Hey, Sakshi! ♡</h1>
+
+      <p class="subtitle">
+        You have an anonymous letter waiting for you...
+      </p>
+
+      <div class="envelope">💌</div>
+
+      <p class="subtitle">
+        Would you like to open it?
+      </p>
+
+      <div class="buttons">
+        <button onclick="openLetter()">
+          Yes, of course! 💗
+        </button>
+
+        <button onclick="openLetter()">
+          YESSS, OPEN IT! 🎀
+        </button>
+
+        <button onclick="openLetter()">
+          Obviously, silly! 💌
+        </button>
+      </div>
+
+      <div class="footer">
+        Psst... there's no wrong answer.
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PAGE TWO: OUR TIMELINE -->
+
+  <section class="page" id="timeline">
+    <div class="page-content">
+
+      <div class="timeline-heading">
+        <div class="small">CHAPTER 01 · THE BEGINNING</div>
+
+        <h1>A little trip down memory lane...</h1>
+
+        <p class="subtitle">
+          Because some moments deserve to be remembered forever. ♡
+        </p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="memory">
+          <div class="dot"></div>
+          <div class="date">THE BEGINNING</div>
+
+          <div class="photo">📸</div>
+
+          <h3>Where it all started</h3>
+
+          <p>
+            Every beautiful story has a beginning.
+            Here's ours.
+          </p>
+        </div>
+
+        <div class="memory">
+          <div class="dot"></div>
+          <div class="date">A LITTLE LATER...</div>
+
+          <div class="photo">🌷</div>
+
+          <h3>Memories we made</h3>
+
+          <p>
+            The random moments that somehow
+            became our favourite memories.
+          </p>
+        </div>
+
+        <div class="memory">
+          <div class="dot"></div>
+          <div class="date">AND THEN...</div>
+
+          <div class="photo">🎀</div>
+
+          <h3>Us, being us</h3>
+
+          <p>
+            More laughter, more madness,
+            and countless stories to tell.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        More memories are waiting... ♡
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("slider").style.transform =
+    "translateX(-100vw)";
+}
+</script>
+
+</body>
+</html>
