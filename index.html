@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,292 +6,985 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8e9eb">
 <title>A little surprise for Sakshi ♡</title>
+
 <style>
 :root{
-  --pink:#e9bfc8;--rose:#c98296;--blue:#c8dce8;--ink:#4c5262;
-  --cream:#fffaf3;--paper:#fffdf8;--shadow:0 18px 50px #6f60701c;
+  --pink:#e9bfc8;
+  --rose:#c98296;
+  --blue:#c8dce8;
+  --ink:#4c5262;
+  --cream:#fffaf3;
+  --paper:#fffdf8;
+  --shadow:0 18px 50px #6f60701c;
 }
+
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink);
+}
+
 body{
- background:radial-gradient(circle at 12% 15%,#f8dfe4 0,transparent 32%),
- radial-gradient(circle at 88% 82%,#dceaf1 0,transparent 34%),#f8f3ed;
+ background:
+ radial-gradient(circle at 12% 15%,#f8dfe4 0,transparent 32%),
+ radial-gradient(circle at 88% 82%,#dceaf1 0,transparent 34%),
+ #f8f3ed;
  overflow-x:hidden;
 }
+
 button{font:inherit;cursor:pointer}
-#slider{display:flex;width:500vw;min-height:100vh;transition:transform .85s cubic-bezier(.22,.8,.25,1)}
-.page{width:100vw;min-height:100vh;flex:0 0 100vw;display:flex;align-items:center;justify-content:center;padding:28px 18px;position:relative;overflow-y:auto}
-.panel{width:min(760px,100%);background:#fffaf3ef;border:1px solid #ffffffc9;border-radius:28px;padding:clamp(25px,5vw,55px);box-shadow:var(--shadow);text-align:center;position:relative}
-.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ad7d8d}
-h1{font-size:clamp(32px,6vw,56px);font-weight:normal;line-height:1.12;margin:14px 0;color:#596174}
+
+#slider{
+ display:flex;
+ width:500vw;
+ min-height:100vh;
+ transition:transform .85s cubic-bezier(.22,.8,.25,1);
+}
+
+.page{
+ width:100vw;
+ min-height:100vh;
+ flex:0 0 100vw;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:28px 18px;
+ position:relative;
+ overflow-y:auto;
+}
+
+.panel{
+ width:min(760px,100%);
+ background:#fffaf3ef;
+ border:1px solid #ffffffc9;
+ border-radius:28px;
+ padding:clamp(25px,5vw,55px);
+ box-shadow:var(--shadow);
+ text-align:center;
+ position:relative;
+}
+
+.eyebrow{
+ font:11px Arial,sans-serif;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ color:#ad7d8d;
+}
+
+h1{
+ font-size:clamp(32px,6vw,56px);
+ font-weight:normal;
+ line-height:1.12;
+ margin:14px 0;
+ color:#596174;
+}
+
 p{font-size:17px;line-height:1.7}
+
 .sub{color:#8b8490;font-size:14px}
-button.primary{border:0;border-radius:999px;padding:14px 28px;background:#c98296;color:white;letter-spacing:1.5px;font:12px Arial,sans-serif;font-weight:bold;box-shadow:0 8px 18px #c9829638;transition:.2s}
-button.primary:hover{transform:translateY(-3px);background:#b96f86}
-button.soft{border:1px solid #d8c6ce;border-radius:999px;padding:13px 24px;background:#fff;color:#8b7180;font:12px Arial,sans-serif;letter-spacing:1px}
-.decor{position:absolute;font-size:22px;opacity:.65}
-.d1{top:20px;left:25px}.d2{right:28px;bottom:22px}.d3{right:28px;top:22px}
-.envelope{width:130px;height:92px;margin:26px auto 18px;position:relative;background:#e9cbd2;border-radius:8px;box-shadow:0 10px 22px #a77b8724}
-.envelope:before{content:"";position:absolute;inset:0;background:#f3dce1;clip-path:polygon(0 0,50% 58%,100% 0)}
-.envelope:after{content:"♡";position:absolute;left:0;right:0;top:35px;font-size:25px;color:#b9788c}
-.timeline-panel{max-width:900px;padding:30px 24px}
-.timeline-panel h1{font-size:clamp(29px,5vw,43px);margin-bottom:6px}
-.timeline{position:relative;max-width:700px;margin:30px auto 24px;padding:5px 0}
-.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:linear-gradient(#e3b7c3,#b9d2df,#e3b7c3);border-radius:5px}
-.memory{position:relative;width:50%;padding:0 35px 27px}
-.memory:nth-child(odd){margin-left:0;text-align:right}
-.memory:nth-child(even){margin-left:50%;text-align:left}
-.memory:after{content:"";position:absolute;top:18px;width:13px;height:13px;border-radius:50%;background:#c98296;border:4px solid #fffaf3;box-shadow:0 0 0 1px #d9b5c1}
+
+button.primary{
+ border:0;
+ border-radius:999px;
+ padding:14px 28px;
+ background:#c98296;
+ color:white;
+ letter-spacing:1.5px;
+ font:12px Arial,sans-serif;
+ font-weight:bold;
+ box-shadow:0 8px 18px #c9829638;
+ transition:.2s;
+}
+
+button.primary:hover{
+ transform:translateY(-3px);
+ background:#b96f86;
+}
+
+button.soft{
+ border:1px solid #d8c6ce;
+ border-radius:999px;
+ padding:13px 24px;
+ background:#fff;
+ color:#8b7180;
+ font:12px Arial,sans-serif;
+ letter-spacing:1px;
+}
+
+.decor{
+ position:absolute;
+ font-size:22px;
+ opacity:.65;
+}
+
+.d1{top:20px;left:25px}
+.d2{right:28px;bottom:22px}
+.d3{right:28px;top:22px}
+
+.envelope{
+ width:130px;
+ height:92px;
+ margin:26px auto 18px;
+ position:relative;
+ background:#e9cbd2;
+ border-radius:8px;
+ box-shadow:0 10px 22px #a77b8724;
+}
+
+.envelope:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:#f3dce1;
+ clip-path:polygon(0 0,50% 58%,100% 0);
+}
+
+.envelope:after{
+ content:"♡";
+ position:absolute;
+ left:0;
+ right:0;
+ top:35px;
+ font-size:25px;
+ color:#b9788c;
+}
+
+/* PAGE 2: TIMELINE */
+
+.timeline-panel{
+ max-width:900px;
+ padding:30px 24px;
+}
+
+.timeline-panel h1{
+ font-size:clamp(29px,5vw,43px);
+ margin-bottom:6px;
+}
+
+.timeline{
+ position:relative;
+ max-width:700px;
+ margin:30px auto 24px;
+ padding:5px 0;
+}
+
+.timeline:before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:0;
+ bottom:0;
+ width:3px;
+ transform:translateX(-50%);
+ background:linear-gradient(#e3b7c3,#b9d2df,#e3b7c3);
+ border-radius:5px;
+}
+
+.memory{
+ position:relative;
+ width:50%;
+ padding:0 35px 27px;
+}
+
+.memory:nth-child(odd){
+ margin-left:0;
+ text-align:right;
+}
+
+.memory:nth-child(even){
+ margin-left:50%;
+ text-align:left;
+}
+
+.memory:after{
+ content:"";
+ position:absolute;
+ top:18px;
+ width:13px;
+ height:13px;
+ border-radius:50%;
+ background:#c98296;
+ border:4px solid #fffaf3;
+ box-shadow:0 0 0 1px #d9b5c1;
+}
+
 .memory:nth-child(odd):after{right:-8px}
 .memory:nth-child(even):after{left:-8px}
-.memory img{width:min(100%,245px);height:150px;object-fit:cover;border-radius:13px;border:6px solid white;box-shadow:0 7px 20px #6153671b;background:#f0e5e5}
+
+.memory img{
+ width:min(100%,245px);
+ height:150px;
+ object-fit:cover;
+ border-radius:13px;
+ border:6px solid white;
+ box-shadow:0 7px 20px #6153671b;
+ background:#f0e5e5;
+}
+
 .memory:nth-child(odd) img{transform:rotate(-2deg)}
 .memory:nth-child(even) img{transform:rotate(2deg)}
-.caption{font-size:14px;color:#817482;margin:10px 0 0;font-style:italic}
+
+.caption{
+ font-size:14px;
+ color:#817482;
+ margin:10px 0 0;
+ font-style:italic;
+}
+
 .timeline-actions{margin-top:10px}
-#page3 .panel{max-width:700px}
-.age-stamp{display:inline-block;padding:8px 15px;border:1px dashed #c98296;border-radius:8px;color:#b36f83;font:11px Arial,sans-serif;letter-spacing:2px;transform:rotate(-3deg)}
-.button-row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:28px}
-#noBtn{position:relative;transition:left .18s,top .18s}
-.correct{color:#a56e83;font-size:19px;font-style:italic;margin:25px 0 15px;min-height:28px}
+
+/* PAGE 3: AGEING ALLEGATIONS */
+
+#page3 .panel{
+ max-width:700px;
+ position:relative;
+}
+
+.age-stamp{
+ display:inline-block;
+ padding:8px 15px;
+ border:1px dashed #c98296;
+ border-radius:8px;
+ color:#b36f83;
+ font:11px Arial,sans-serif;
+ letter-spacing:2px;
+ transform:rotate(-3deg);
+}
+
+.button-row{
+ display:flex;
+ gap:14px;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ margin-top:28px;
+ min-height:65px;
+}
+
+/* The NO WAY button stays inside its panel */
+
+#noBtn{
+ position:relative;
+ z-index:5;
+ transition:
+ left .2s ease,
+ top .2s ease,
+ transform .2s ease;
+ touch-action:manipulation;
+}
+
+.correct{
+ color:#a56e83;
+ font-size:19px;
+ font-style:italic;
+ margin:25px 0 15px;
+ min-height:28px;
+}
+
 #revealBtn{display:none}
+
+/* PAGE 4: LETTER */
+
 #page4{padding:22px 16px}
-.final-layout{width:min(1100px,100%);display:grid;grid-template-columns:minmax(100px,1fr) minmax(280px,1.45fr) minmax(100px,1fr);gap:clamp(10px,3vw,30px);align-items:center}
-.polaroid{background:white;padding:10px 10px 25px;box-shadow:0 12px 30px #62536a20;border-radius:3px}
-.polaroid img{width:100%;height:230px;object-fit:cover;border:0;display:block;background:#eee1e4}
-.polaroid.left{transform:rotate(-5deg)}.polaroid.right{transform:rotate(5deg)}
-.polaroid small{display:block;text-align:center;padding-top:10px;color:#96838d;font-style:italic}
-.letter-wrap{perspective:1200px;min-width:0}
-.letter-paper{background:var(--paper);border:1px solid #eadfce;box-shadow:0 18px 45px #61556b24;padding:clamp(24px,4vw,42px);min-height:470px;transform-origin:top center;transform:scaleY(.05);opacity:.3}
-.letter-paper.reveal{animation:unfold 10s cubic-bezier(.2,.72,.2,1) forwards}
-@keyframes unfold{0%{transform:scaleY(.05) rotateX(-12deg);opacity:.3}55%{transform:scaleY(.62) rotateX(0);opacity:1}100%{transform:scaleY(1);opacity:1}}
-.letter-inner{opacity:0;transition:opacity 1.5s ease}
+
+.final-layout{
+ width:min(1100px,100%);
+ display:grid;
+ grid-template-columns:minmax(100px,1fr) minmax(280px,1.45fr) minmax(100px,1fr);
+ gap:clamp(10px,3vw,30px);
+ align-items:center;
+}
+
+.polaroid{
+ background:white;
+ padding:10px 10px 25px;
+ box-shadow:0 12px 30px #62536a20;
+ border-radius:3px;
+}
+
+.polaroid img{
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ border:0;
+ display:block;
+ background:#eee1e4;
+}
+
+.polaroid.left{transform:rotate(-5deg)}
+.polaroid.right{transform:rotate(5deg)}
+
+.polaroid small{
+ display:block;
+ text-align:center;
+ padding-top:10px;
+ color:#96838d;
+ font-style:italic;
+}
+
+.letter-wrap{
+ perspective:1200px;
+ min-width:0;
+}
+
+.letter-paper{
+ background:var(--paper);
+ border:1px solid #eadfce;
+ box-shadow:0 18px 45px #61556b24;
+ padding:clamp(24px,4vw,42px);
+ min-height:470px;
+ transform-origin:top center;
+ transform:scaleY(.05);
+ opacity:.3;
+}
+
+.letter-paper.reveal{
+ animation:unfold 10s cubic-bezier(.2,.72,.2,1) forwards;
+}
+
+@keyframes unfold{
+ 0%{
+  transform:scaleY(.05) rotateX(-12deg);
+  opacity:.3;
+ }
+ 55%{
+  transform:scaleY(.62) rotateX(0);
+  opacity:1;
+ }
+ 100%{
+  transform:scaleY(1);
+  opacity:1;
+ }
+}
+
+.letter-inner{
+ opacity:0;
+ transition:opacity 1.5s ease;
+}
+
 .letter-inner.show{opacity:1}
-.letter-title{font-size:26px;color:#b9788c;font-style:italic;margin:0 0 20px}
-.letter-body{white-space:pre-line;text-align:left;font-size:16px;line-height:1.9;color:#66616b;min-height:170px}
-.signature{text-align:right;color:#b9788c;font-style:italic;margin-top:20px}
-.music-row{margin-top:18px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
-.music-note{font:11px Arial,sans-serif;color:#8d8290;letter-spacing:1px}
+
+.letter-title{
+ font-size:26px;
+ color:#b9788c;
+ font-style:italic;
+ margin:0 0 20px;
+}
+
+.letter-body{
+ white-space:pre-line;
+ text-align:left;
+ font-size:16px;
+ line-height:1.9;
+ color:#66616b;
+ min-height:170px;
+}
+
+.signature{
+ text-align:right;
+ color:#b9788c;
+ font-style:italic;
+ margin-top:20px;
+}
+
+.music-row{
+ margin-top:18px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+.music-note{
+ font:11px Arial,sans-serif;
+ color:#8d8290;
+ letter-spacing:1px;
+}
+
 #musicButton{display:none}
-#letterStatus{font-size:13px;color:#9b8791;margin-top:12px;min-height:20px}
-#letterNext{display:none;margin-top:14px}
+
+#letterStatus{
+ font-size:13px;
+ color:#9b8791;
+ margin-top:12px;
+ min-height:20px;
+}
+
+#letterNext{
+ display:none;
+ margin-top:14px;
+}
+
+/* PAGE 5: VIDEO */
+
 .video-panel{max-width:900px}
-.video-frame{width:100%;margin:25px auto 18px;padding:12px;background:#fff;border:1px solid #eadde1;border-radius:18px;box-shadow:0 14px 35px #62536a20}
-.video-frame video{display:block;width:100%;max-height:62vh;min-height:190px;background:#e8e1e5;border-radius:10px;object-fit:contain}
-.video-caption{font-size:14px;color:#8b8490;margin:0 0 20px}
+
+.video-frame{
+ width:100%;
+ margin:25px auto 18px;
+ padding:12px;
+ background:#fff;
+ border:1px solid #eadde1;
+ border-radius:18px;
+ box-shadow:0 14px 35px #62536a20;
+}
+
+.video-frame video{
+ display:block;
+ width:100%;
+ max-height:62vh;
+ min-height:190px;
+ background:#e8e1e5;
+ border-radius:10px;
+ object-fit:contain;
+}
+
+.video-caption{
+ font-size:14px;
+ color:#8b8490;
+ margin:0 0 20px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
 @media(max-width:650px){
+
  .page{padding:18px 12px}
+
  .timeline-panel{padding:25px 12px}
+
  .timeline{margin:24px auto}
+
  .memory{padding:0 19px 24px}
- .memory img{height:112px;border-width:4px}
+
+ .memory img{
+  height:112px;
+  border-width:4px;
+ }
+
  .caption{font-size:12px}
- .final-layout{grid-template-columns:1fr 1.7fr 1fr;gap:7px}
+
+ .final-layout{
+  grid-template-columns:1fr 1.7fr 1fr;
+  gap:7px;
+ }
+
  .polaroid{padding:5px 5px 16px}
+
  .polaroid img{height:105px}
- .polaroid small{font-size:9px;padding-top:6px}
- .letter-paper{padding:20px 15px;min-height:440px}
+
+ .polaroid small{
+  font-size:9px;
+  padding-top:6px;
+ }
+
+ .letter-paper{
+  padding:20px 15px;
+  min-height:440px;
+ }
+
  .letter-title{font-size:21px}
- .letter-body{font-size:13px;line-height:1.75}
+
+ .letter-body{
+  font-size:13px;
+  line-height:1.75;
+ }
+
  .video-frame{padding:7px}
 }
+
 @media(max-width:390px){
+
  .final-layout{grid-template-columns:1fr}
+
  .polaroid{display:none}
+
  .letter-paper{min-height:420px}
 }
+
 </style>
 </head>
+
 <body>
+
 <div id="slider">
 
-  <!-- PAGE 1: ANONYMOUS LETTER -->
-  <section class="page" id="page1">
-    <div class="panel">
-      <span class="decor d1">✦</span><span class="decor d2">♡</span><span class="decor d3">✧</span>
-      <div class="eyebrow">A little something for you</div>
-      <div class="envelope"></div>
-      <h1>You have an<br>anonymous letter.</h1>
-      <p>Someone has left a little surprise for you.<br>Curiosity looks good on you, so let's begin.</p>
-      <button class="primary" onclick="goToPage(1)">CONTINUE&nbsp; →</button>
-      <p class="sub">A tiny adventure awaits ♡</p>
-    </div>
-  </section>
+<!-- PAGE 1: ANONYMOUS LETTER -->
 
-  <!-- PAGE 2: SEVEN-MEMORY TIMELINE -->
-  <section class="page" id="page2">
-    <div class="panel timeline-panel">
-      <div class="eyebrow">A collection of little moments</div>
-      <h1>Sakshi &amp; Me, Over the Years ♡</h1>
-      <p class="sub">Seven memories. Countless laughs. One very questionable friendship.</p>
-      <div class="timeline">
-        <!-- Replace these image files in GitHub with your own photos. -->
-        <div class="memory"><img src="memory1.jpg" alt="Memory 1"><div class="caption">The beginning of our chaos ♡</div></div>
-        <div class="memory"><img src="memory2.jpg" alt="Memory 2"><div class="caption">A moment worth keeping</div></div>
-        <div class="memory"><img src="memory3.jpg" alt="Memory 3"><div class="caption">Proof that we were this silly</div></div>
-        <div class="memory"><img src="memory4.jpg" alt="Memory 4"><div class="caption">One for the memory book</div></div>
-        <div class="memory"><img src="memory5.jpg" alt="Memory 5"><div class="caption">The laughter says it all</div></div>
-        <div class="memory"><img src="memory6.jpg" alt="Memory 6"><div class="caption">Another favourite chapter</div></div>
-        <div class="memory"><img src="memory7.jpg" alt="Memory 7"><div class="caption">And we're still making memories</div></div>
-      </div>
-      <div class="timeline-actions"><button class="primary" onclick="goToPage(2)">NEXT&nbsp; →</button></div>
-    </div>
-  </section>
+<section class="page" id="page1">
 
-  <!-- PAGE 3: THE AGEING ALLEGATIONS -->
-  <section class="page" id="page3">
-    <div class="panel">
-      <div class="age-stamp">OFFICIAL BIRTHDAY NOTICE</div>
-      <div style="font-size:42px;margin:22px 0 5px">🎂</div>
-      <div class="eyebrow">A very serious announcement</div>
-      <h1>YOU ARE GETTING OLDER.</h1>
-      <p>Let's face the facts, Sakshi.</p>
-      <p>Your age is increasing, your responsibilities are multiplying, and apparently those imaginary wrinkles are loading too.</p>
-      <p><strong>There is only one correct response.</strong></p>
-      <div class="button-row">
-        <button class="primary" onclick="acceptTruth()">I AGREE</button>
-        <button class="soft" id="noBtn" onpointerenter="runAway(event)" ontouchstart="runAway(event)" onclick="runAway(event)">NO WAY!</button>
-      </div>
-      <div class="correct" id="correctMessage"></div>
-      <button class="primary" id="revealBtn" onclick="revealLetter()">REVEAL THE LETTER&nbsp; ♡</button>
-    </div>
-  </section>
+ <div class="panel">
 
-  <!-- PAGE 4: LETTER + SONG -->
-  <section class="page" id="page4">
-    <div class="final-layout">
-      <div class="polaroid left">
-        <img src="final-left.jpg" alt="A favourite photo">
-        <small>one little memory ♡</small>
-      </div>
-      <div class="letter-wrap">
-        <div class="letter-paper" id="letterPaper">
-          <div class="letter-inner" id="letterInner">
-            <div class="eyebrow">A note, just for you</div>
-            <h2 class="letter-title">Dear Sakshi,</h2>
+  <span class="decor d1">✦</span>
+  <span class="decor d2">♡</span>
+  <span class="decor d3">✧</span>
 
-            <!-- PERSONAL LETTER: Replace the sample text below with your own message. -->
-            <div class="letter-body" id="letterText">Write your letter here.
+  <div class="eyebrow">A little something for you</div>
+
+  <div class="envelope"></div>
+
+  <h1>You have an<br>anonymous letter.</h1>
+
+  <p>
+   Someone has left a little surprise for you.<br>
+   Curiosity looks good on you, so let's begin.
+  </p>
+
+  <button class="primary" onclick="goToPage(1)">
+   CONTINUE&nbsp; →
+  </button>
+
+  <p class="sub">A tiny adventure awaits ♡</p>
+
+ </div>
+
+</section>
+
+
+<!-- PAGE 2: SEVEN-MEMORY TIMELINE -->
+
+<section class="page" id="page2">
+
+ <div class="panel timeline-panel">
+
+  <div class="eyebrow">A collection of little moments</div>
+
+  <h1>Sakshi &amp; Me, Over the Years ♡</h1>
+
+  <p class="sub">
+   Seven memories. Countless laughs. One very questionable friendship.
+  </p>
+
+  <div class="timeline">
+
+   <div class="memory">
+    <img src="memory1.jpg" alt="Memory 1">
+    <div class="caption">The beginning of our chaos ♡</div>
+   </div>
+
+   <div class="memory">
+    <img src="memory2.jpg" alt="Memory 2">
+    <div class="caption">A moment worth keeping</div>
+   </div>
+
+   <div class="memory">
+    <img src="memory3.jpg" alt="Memory 3">
+    <div class="caption">Proof that we were this silly</div>
+   </div>
+
+   <div class="memory">
+    <img src="memory4.jpg" alt="Memory 4">
+    <div class="caption">One for the memory book</div>
+   </div>
+
+   <div class="memory">
+    <img src="memory5.jpg" alt="Memory 5">
+    <div class="caption">The laughter says it all</div>
+   </div>
+
+   <div class="memory">
+    <img src="memory6.jpg" alt="Memory 6">
+    <div class="caption">Another favourite chapter</div>
+   </div>
+
+   <div class="memory">
+    <img src="memory7.jpg" alt="Memory 7">
+    <div class="caption">And we're still making memories</div>
+   </div>
+
+  </div>
+
+  <div class="timeline-actions">
+   <button class="primary" onclick="goToPage(2)">
+    NEXT&nbsp; →
+   </button>
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- PAGE 3: THE AGEING ALLEGATIONS -->
+
+<section class="page" id="page3">
+
+ <div class="panel">
+
+  <div class="age-stamp">
+   OFFICIAL BIRTHDAY NOTICE
+  </div>
+
+  <div style="font-size:42px;margin:22px 0 5px">
+   🎂
+  </div>
+
+  <div class="eyebrow">A very serious announcement</div>
+
+  <h1>YOU ARE GETTING OLDER.</h1>
+
+  <p>Let's face the facts, Sakshi.</p>
+
+  <p>
+   Your age is increasing, your responsibilities are multiplying,
+   and apparently those imaginary wrinkles are loading too.
+  </p>
+
+  <p><strong>There is only one correct response.</strong></p>
+
+  <div class="button-row">
+
+   <button class="primary" onclick="acceptTruth()">
+    I AGREE
+   </button>
+
+   <button
+    class="soft"
+    id="noBtn"
+    onpointerenter="if(event.pointerType==='mouse')runAway(event)"
+    onpointerdown="if(event.pointerType!=='touch')runAway(event)"
+    ontouchstart="runAway(event)"
+    onclick="runAway(event)"
+   >
+    NO WAY!
+   </button>
+
+  </div>
+
+  <div class="correct" id="correctMessage"></div>
+
+  <button
+   class="primary"
+   id="revealBtn"
+   onclick="revealLetter()"
+  >
+   REVEAL THE LETTER&nbsp; ♡
+  </button>
+
+ </div>
+
+</section>
+
+
+<!-- PAGE 4: LETTER + SONG -->
+
+<section class="page" id="page4">
+
+ <div class="final-layout">
+
+  <div class="polaroid left">
+   <img src="final-left.jpg" alt="A favourite photo">
+   <small>one little memory ♡</small>
+  </div>
+
+  <div class="letter-wrap">
+
+   <div class="letter-paper" id="letterPaper">
+
+    <div class="letter-inner" id="letterInner">
+
+     <div class="eyebrow">A note, just for you</div>
+
+     <h2 class="letter-title">Dear Sakshi,</h2>
+
+     <!-- REPLACE WITH YOUR PERSONAL LETTER -->
+
+     <div class="letter-body" id="letterText">Write your letter here.
 
 You can replace this text with your own birthday message. Keep the line breaks if you want separate paragraphs.
 
 Here's to more memories, more laughter, and many more birthdays!</div>
 
-            <div class="signature">With love,<br>Your favourite human ♡</div>
-          </div>
-        </div>
-        <div class="music-row">
-          <span class="music-note">A LITTLE MUSIC FOR THIS MOMENT</span>
-          <button class="soft" id="musicButton" onclick="toggleMusic()">Ⅱ&nbsp; PAUSE MUSIC</button>
-        </div>
-        <div id="letterStatus">Your letter is on its way…</div>
-        <button class="primary" id="letterNext" onclick="goToPage(4)">NEXT&nbsp; →</button>
-      </div>
-      <div class="polaroid right">
-        <img src="final-right.jpg" alt="Another favourite photo">
-        <small>and another ♡</small>
-      </div>
-    </div>
-    <!-- Add your song file to the repository with the exact name song.mp3. -->
-    <audio id="birthdaySong" src="song.mp3" preload="auto"></audio>
-  </section>
+     <div class="signature">
+      With love,<br>
+      Your favourite human ♡
+     </div>
 
-  <!-- PAGE 5: BIRTHDAY VIDEO -->
-  <section class="page" id="page5">
-    <div class="panel video-panel">
-      <span class="decor d1">✦</span><span class="decor d3">♡</span>
-      <div class="eyebrow">One last surprise</div>
-      <h1>Of course, we didn't forget about your birthday video! ♡</h1>
-      <p class="video-caption">A little video made especially for you. Press play when you're ready.</p>
-      <div class="video-frame">
-        <!-- Upload birthday-video.mp4 to the same GitHub repository as index.html. -->
-        <video controls playsinline preload="metadata">
-          <source src="birthday-video.mp4" type="video/mp4">
-          Your browser does not support this video.
-        </video>
-      </div>
-      <p class="sub">Made with memories, laughter &amp; lots of love ♡</p>
     </div>
-  </section>
+
+   </div>
+
+   <div class="music-row">
+
+    <span class="music-note">
+     A LITTLE MUSIC FOR THIS MOMENT
+    </span>
+
+    <button
+     class="soft"
+     id="musicButton"
+     onclick="toggleMusic()"
+    >
+     Ⅱ&nbsp; PAUSE MUSIC
+    </button>
+
+   </div>
+
+   <div id="letterStatus">
+    Your letter is on its way…
+   </div>
+
+   <button
+    class="primary"
+    id="letterNext"
+    onclick="goToPage(4)"
+   >
+    NEXT&nbsp; →
+   </button>
+
+  </div>
+
+  <div class="polaroid right">
+   <img src="final-right.jpg" alt="Another favourite photo">
+   <small>and another ♡</small>
+  </div>
+
+ </div>
+
+ <audio id="birthdaySong" src="song.mp3" preload="auto"></audio>
+
+</section>
+
+
+<!-- PAGE 5: BIRTHDAY VIDEO -->
+
+<section class="page" id="page5">
+
+ <div class="panel video-panel">
+
+  <span class="decor d1">✦</span>
+  <span class="decor d3">♡</span>
+
+  <div class="eyebrow">One last surprise</div>
+
+  <h1>
+   Of course, we didn't forget about your birthday video! ♡
+  </h1>
+
+  <p class="video-caption">
+   A little video made especially for you.
+   Press play when you're ready.
+  </p>
+
+  <div class="video-frame">
+
+   <video controls playsinline preload="metadata">
+
+    <source src="birthday-video.mp4" type="video/mp4">
+
+    Your browser does not support this video.
+
+   </video>
+
+  </div>
+
+  <p class="sub">
+   Made with memories, laughter &amp; lots of love ♡
+  </p>
+
+ </div>
+
+</section>
 
 </div>
 
+
 <script>
+
 let currentPage = 0;
 
+
+/* PAGE NAVIGATION */
+
 function goToPage(number) {
-  currentPage = number;
-  document.getElementById('slider').style.transform = `translateX(-${number * 100}vw)`;
-  if (number === 1) {
-    document.getElementById('page2').scrollTop = 0;
-  }
-  if (number === 4) {
-    document.getElementById('page5').scrollTop = 0;
-  }
+
+ currentPage = number;
+
+ document.getElementById('slider').style.transform =
+ `translateX(-${number * 100}vw)`;
+
+ if (number === 1) {
+  document.getElementById('page2').scrollTop = 0;
+ }
+
+ if (number === 4) {
+  document.getElementById('page5').scrollTop = 0;
+ }
+
 }
+
+
+/* PAGE 3: THE ESCAPING NO WAY BUTTON */
 
 function runAway(event) {
-  if (event) event.preventDefault();
-  const btn = document.getElementById('noBtn');
-  btn.style.position = 'fixed';
-  const maxX = Math.max(8, window.innerWidth - btn.offsetWidth - 18);
-  const maxY = Math.max(8, window.innerHeight - btn.offsetHeight - 18);
-  btn.style.left = Math.floor(Math.random() * maxX) + 'px';
-  btn.style.top = Math.floor(Math.random() * maxY) + 'px';
+
+ if (event) {
+  event.preventDefault();
+ }
+
+ const btn = document.getElementById('noBtn');
+
+ const panel = document.querySelector('#page3 .panel');
+
+ // Use the panel as the positioning reference.
+ // Do NOT use fixed positioning inside the transformed slider.
+
+ const maxX = panel.clientWidth - btn.offsetWidth - 20;
+ const maxY = panel.clientHeight - btn.offsetHeight - 20;
+
+ // Generate a new random position every time.
+
+ let randomX = Math.random() * Math.max(0, maxX);
+ let randomY = Math.random() * Math.max(0, maxY);
+
+ // Make sure the button does not repeatedly land
+ // in exactly the same position.
+
+ const oldX = parseFloat(btn.style.left) || 0;
+ const oldY = parseFloat(btn.style.top) || 0;
+
+ let attempts = 0;
+
+ while (
+  Math.abs(randomX - oldX) < 100 &&
+  Math.abs(randomY - oldY) < 70 &&
+  attempts < 30
+ ) {
+
+  randomX = Math.random() * Math.max(0, maxX);
+  randomY = Math.random() * Math.max(0, maxY);
+
+  attempts++;
+
+ }
+
+ // Move the button to its new position.
+
+ btn.style.position = 'absolute';
+ btn.style.left = randomX + 'px';
+ btn.style.top = randomY + 'px';
+
 }
+
+
+/* I AGREE BUTTON */
 
 function acceptTruth() {
-  document.getElementById('correctMessage').textContent = "That's the correct answer! You may proceed. ♡";
-  document.getElementById('revealBtn').style.display = 'inline-block';
-  document.getElementById('noBtn').style.display = 'none';
+
+ document.getElementById('correctMessage').textContent =
+ "That's the correct answer! You may proceed. ♡";
+
+ document.getElementById('revealBtn').style.display =
+ 'inline-block';
+
+ document.getElementById('noBtn').style.display =
+ 'none';
+
 }
+
+
+/* PAGE 4: LETTER REVEAL */
 
 function revealLetter() {
-  goToPage(3);
-  const paper = document.getElementById('letterPaper');
-  const inner = document.getElementById('letterInner');
-  const status = document.getElementById('letterStatus');
-  const music = document.getElementById('birthdaySong');
-  const musicButton = document.getElementById('musicButton');
-  const nextButton = document.getElementById('letterNext');
 
-  paper.classList.remove('reveal');
-  inner.classList.remove('show');
-  nextButton.style.display = 'none';
-  void paper.offsetWidth;
-  paper.classList.add('reveal');
+ goToPage(3);
 
-  status.textContent = 'Unfolding a little surprise…';
-  musicButton.style.display = 'inline-block';
-  music.currentTime = 0;
+ const paper = document.getElementById('letterPaper');
 
-  music.play().then(() => {
-    musicButton.textContent = 'Ⅱ  PAUSE MUSIC';
-  }).catch(() => {
-    status.textContent = 'Your letter is unfolding. Tap play music if autoplay was blocked.';
-    musicButton.textContent = '▶️  PLAY MUSIC';
-  });
+ const inner = document.getElementById('letterInner');
 
-  setTimeout(() => {
-    inner.classList.add('show');
-    status.textContent = 'A little note, from me to you ♡';
-  }, 7000);
+ const status = document.getElementById('letterStatus');
 
-  setTimeout(() => {
-    nextButton.style.display = 'inline-block';
-  }, 10000);
+ const music = document.getElementById('birthdaySong');
+
+ const musicButton = document.getElementById('musicButton');
+
+ const nextButton = document.getElementById('letterNext');
+
+ paper.classList.remove('reveal');
+
+ inner.classList.remove('show');
+
+ nextButton.style.display = 'none';
+
+ void paper.offsetWidth;
+
+ paper.classList.add('reveal');
+
+ status.textContent = 'Unfolding a little surprise…';
+
+ musicButton.style.display = 'inline-block';
+
+ music.currentTime = 0;
+
+ music.play().then(() => {
+
+  musicButton.textContent = 'Ⅱ  PAUSE MUSIC';
+
+ }).catch(() => {
+
+  status.textContent =
+  'Your letter is unfolding. Tap play music if autoplay was blocked.';
+
+  musicButton.textContent = '▶  PLAY MUSIC';
+
+ });
+
+
+ // Letter appears after 7 seconds.
+
+ setTimeout(() => {
+
+  inner.classList.add('show');
+
+  status.textContent =
+  'A little note, from me to you ♡';
+
+ }, 7000);
+
+
+ // Next button appears after 10 seconds.
+
+ setTimeout(() => {
+
+  nextButton.style.display = 'inline-block';
+
+ }, 10000);
+
 }
+
+
+/* MUSIC CONTROLS */
 
 function toggleMusic() {
-  const music = document.getElementById('birthdaySong');
-  const btn = document.getElementById('musicButton');
-  if (music.paused) {
-    music.play().then(() => btn.textContent = 'Ⅱ  PAUSE MUSIC').catch(() => {});
-  } else {
-    music.pause();
-    btn.textContent = '▶️  PLAY MUSIC';
-  }
+
+ const music = document.getElementById('birthdaySong');
+
+ const btn = document.getElementById('musicButton');
+
+ if (music.paused) {
+
+  music.play().then(() => {
+
+   btn.textContent = 'Ⅱ  PAUSE MUSIC';
+
+  }).catch(() => {});
+
+ } else {
+
+  music.pause();
+
+  btn.textContent = '▶  PLAY MUSIC';
+
+ }
+
 }
+
 </script>
+
 </body>
 </html>
