@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -264,15 +263,10 @@ button.soft{
  min-height:65px;
 }
 
-/* The NO WAY button stays inside its panel */
-
 #noBtn{
  position:relative;
  z-index:5;
- transition:
- left .2s ease,
- top .2s ease,
- transform .2s ease;
+ transition:left .2s ease,top .2s ease,transform .2s ease;
  touch-action:manipulation;
 }
 
@@ -505,7 +499,6 @@ button.soft{
 
  .letter-paper{min-height:420px}
 }
-
 </style>
 </head>
 
@@ -516,7 +509,6 @@ button.soft{
 <!-- PAGE 1: ANONYMOUS LETTER -->
 
 <section class="page" id="page1">
-
  <div class="panel">
 
   <span class="decor d1">✦</span>
@@ -541,14 +533,12 @@ button.soft{
   <p class="sub">A tiny adventure awaits ♡</p>
 
  </div>
-
 </section>
 
 
 <!-- PAGE 2: SEVEN-MEMORY TIMELINE -->
 
 <section class="page" id="page2">
-
  <div class="panel timeline-panel">
 
   <div class="eyebrow">A collection of little moments</div>
@@ -562,37 +552,37 @@ button.soft{
   <div class="timeline">
 
    <div class="memory">
-    <img src="memory1.jpg" alt="Memory 1">
+    <img data-asset="memory1" alt="Memory 1">
     <div class="caption">The beginning of our chaos ♡</div>
    </div>
 
    <div class="memory">
-    <img src="memory2.jpg" alt="Memory 2">
+    <img data-asset="memory2" alt="Memory 2">
     <div class="caption">A moment worth keeping</div>
    </div>
 
    <div class="memory">
-    <img src="memory3.jpg" alt="Memory 3">
+    <img data-asset="memory3" alt="Memory 3">
     <div class="caption">Proof that we were this silly</div>
    </div>
 
    <div class="memory">
-    <img src="memory4.jpg" alt="Memory 4">
+    <img data-asset="memory4" alt="Memory 4">
     <div class="caption">One for the memory book</div>
    </div>
 
    <div class="memory">
-    <img src="memory5.jpg" alt="Memory 5">
+    <img data-asset="memory5" alt="Memory 5">
     <div class="caption">The laughter says it all</div>
    </div>
 
    <div class="memory">
-    <img src="memory6.jpg" alt="Memory 6">
+    <img data-asset="memory6" alt="Memory 6">
     <div class="caption">Another favourite chapter</div>
    </div>
 
    <div class="memory">
-    <img src="memory7.jpg" alt="Memory 7">
+    <img data-asset="memory7" alt="Memory 7">
     <div class="caption">And we're still making memories</div>
    </div>
 
@@ -605,14 +595,12 @@ button.soft{
   </div>
 
  </div>
-
 </section>
 
 
 <!-- PAGE 3: THE AGEING ALLEGATIONS -->
 
 <section class="page" id="page3">
-
  <div class="panel">
 
   <div class="age-stamp">
@@ -662,11 +650,10 @@ button.soft{
    id="revealBtn"
    onclick="revealLetter()"
   >
-   REVEAL THE LETTER&nbsp; ♡
+   REVEAL THE LETTER ♡
   </button>
 
  </div>
-
 </section>
 
 
@@ -677,7 +664,7 @@ button.soft{
  <div class="final-layout">
 
   <div class="polaroid left">
-   <img src="final-left.jpg" alt="A favourite photo">
+   <img data-asset="final-left" alt="A favourite photo">
    <small>one little memory ♡</small>
   </div>
 
@@ -739,13 +726,13 @@ Here's to more memories, more laughter, and many more birthdays!</div>
   </div>
 
   <div class="polaroid right">
-   <img src="final-right.jpg" alt="Another favourite photo">
+   <img data-asset="final-right" alt="Another favourite photo">
    <small>and another ♡</small>
   </div>
 
  </div>
 
- <audio id="birthdaySong" src="song.mp3" preload="auto"></audio>
+ <audio id="birthdaySong" preload="auto"></audio>
 
 </section>
 
@@ -753,7 +740,6 @@ Here's to more memories, more laughter, and many more birthdays!</div>
 <!-- PAGE 5: BIRTHDAY VIDEO -->
 
 <section class="page" id="page5">
-
  <div class="panel video-panel">
 
   <span class="decor d1">✦</span>
@@ -772,12 +758,13 @@ Here's to more memories, more laughter, and many more birthdays!</div>
 
   <div class="video-frame">
 
-   <video controls playsinline preload="metadata">
-
-    <source src="birthday-video.mp4" type="video/mp4">
-
+   <video
+    id="birthdayVideo"
+    controls
+    playsinline
+    preload="metadata"
+   >
     Your browser does not support this video.
-
    </video>
 
   </div>
@@ -787,7 +774,6 @@ Here's to more memories, more laughter, and many more birthdays!</div>
   </p>
 
  </div>
-
 </section>
 
 </div>
@@ -795,196 +781,1553 @@ Here's to more memories, more laughter, and many more birthdays!</div>
 
 <script>
 
-let currentPage = 0;
+/* ==========================================
+   GITHUB REPOSITORY CONFIGURATION
+   ==========================================
+
+   Replace these four settings with your details.
+
+   OWNER       = Your GitHub username
+   REPO        = Your repository name
+   BRANCH      = Usually main
+   ASSET_FOLDER= Folder containing your media.
+                 Leave empty if media files are
+                 uploaded beside index.html.
+
+   ========================================== */
+
+const GITHUB_CONFIG = {
+
+ OWNER: "YOUR_GITHUB_USERNAME",
+
+ REPO: "YOUR_REPOSITORY_NAME",
+
+ BRANCH: "main",
+
+ ASSET_FOLDER: ""
+
+};
 
 
-/* PAGE NAVIGATION */
+/* ==========================================
+   AUTOMATIC MEDIA EXTENSION DETECTION
+   ========================================== */
 
-function goToPage(number) {
+/*
+   The code searches GitHub for the exact filename
+   before its extension.
 
- currentPage = number;
+   Example:
+   memory1.jpg
+   memory1.jpeg
+   memory1.png
+   memory1.webp
 
- document.getElementById('slider').style.transform =
- `translateX(-${number * 100}vw)`;
+   All are recognised as memory1.
 
- if (number === 1) {
-  document.getElementById('page2').scrollTop = 0;
+   No extension needs to be written here.
+*/
+
+const MEDIA_PREFERENCES = {
+
+ image: [
+  "webp","jpg","jpeg","png","avif","gif",
+  "bmp","svg","jfif","tif","tiff"
+ ],
+
+ audio: [
+  "mp3","m4a","wav","ogg","oga","opus",
+  "aac","flac","wma"
+ ],
+
+ video: [
+  "mp4","webm","ogv","mov","m4v",
+  "avi","mkv","3gp"
+ ]
+
+};
+
+
+/* Browser-recognised media MIME types */
+
+const MIME_TYPES = {
+
+ mp3:"audio/mpeg",
+ m4a:"audio/mp4",
+ wav:"audio/wav",
+ ogg:"audio/ogg",
+ oga:"audio/ogg",
+ opus:"audio/ogg",
+ aac:"audio/aac",
+ flac:"audio/flac",
+ wma:"audio/x-ms-wma",
+
+ mp4:"video/mp4",
+ webm:"video/webm",
+ ogv:"video/ogg",
+ mov:"video/quicktime",
+ m4v:"video/mp4",
+ avi:"video/x-msvideo",
+ mkv:"video/x-matroska",
+ "3gp":"video/3gpp"
+
+};
+
+
+let githubFiles = [];
+
+
+/* Construct GitHub API URL */
+
+function getGitHubAPIURL(){
+
+ const folder = GITHUB_CONFIG.ASSET_FOLDER
+  .split("/")
+  .filter(Boolean)
+  .map(encodeURIComponent)
+  .join("/");
+
+ return (
+  `https://api.github.com/repos/` +
+  `${encodeURIComponent(GITHUB_CONFIG.OWNER)}/` +
+  `${encodeURIComponent(GITHUB_CONFIG.REPO)}/contents` +
+  (folder ? `/${folder}` : "") +
+  `?ref=${encodeURIComponent(GITHUB_CONFIG.BRANCH)}`
+ );
+
+}
+
+
+/* Fetch all files from the configured folder */
+
+async function fetchGitHubFiles(){
+
+ if(
+  GITHUB_CONFIG.OWNER === "YOUR_GITHUB_USERNAME" ||
+  GITHUB_CONFIG.REPO === "YOUR_REPOSITORY_NAME"
+ ){
+  throw new Error("GitHub repository details have not been configured.");
  }
 
- if (number === 4) {
-  document.getElementById('page5').scrollTop = 0;
+ const response = await fetch(getGitHubAPIURL());
+
+ if(!response.ok){
+  throw new Error(
+   "GitHub could not provide the file list. Check your repository settings."
+  );
+ }
+
+ const files = await response.json();
+
+ if(!Array.isArray(files)){
+  throw new Error("The configured GitHub folder could not be read.");
+ }
+
+ githubFiles = files.filter(file => file.type === "file");
+
+}
+
+
+/* Extract filename and extension */
+
+function getFileDetails(filename){
+
+ const lastDot = filename.lastIndexOf(".");
+
+ if(lastDot <= 0){
+  return {
+   name:filename.toLowerCase(),
+   extension:""
+  };
+ }
+
+ return {
+  name:filename.slice(0,lastDot).toLowerCase(),
+  extension:filename.slice(lastDot+1).toLowerCase()
+ };
+
+}
+
+
+/* Find a file by its name, regardless of extension */
+
+function findMediaFile(baseName,kind){
+
+ const matches = githubFiles.filter(file => {
+
+  const details = getFileDetails(file.name);
+
+  return details.name === baseName.toLowerCase();
+
+ });
+
+ if(matches.length === 0){
+  return null;
+ }
+
+ const preferences = MEDIA_PREFERENCES[kind] || [];
+
+ matches.sort((a,b) => {
+
+  const extA = getFileDetails(a.name).extension;
+  const extB = getFileDetails(b.name).extension;
+
+  const indexA = preferences.indexOf(extA);
+  const indexB = preferences.indexOf(extB);
+
+  const rankA = indexA === -1 ? 999 : indexA;
+  const rankB = indexB === -1 ? 999 : indexB;
+
+  return rankA-rankB;
+
+ });
+
+ return matches[0];
+
+}
+
+
+/* Attach the selected file to an image */
+
+function loadImage(baseName){
+
+ const image = document.querySelector(
+  `[data-asset="${baseName}"]`
+ );
+
+ const file = findMediaFile(baseName,"image");
+
+ if(!image){
+  return;
+ }
+
+ if(!file){
+  console.warn("Image not found:",baseName);
+  image.alt = baseName + " could not be found";
+  return;
+ }
+
+ image.src = file.download_url;
+
+}
+
+
+/* Attach the selected file to the birthday song */
+
+function loadSong(){
+
+ const music = document.getElementById("birthdaySong");
+
+ const file = findMediaFile("song","audio");
+
+ if(!file){
+  console.warn("Birthday song not found.");
+  return;
+ }
+
+ const extension = getFileDetails(file.name).extension;
+
+ music.src = file.download_url;
+
+ if(MIME_TYPES[extension]){
+  music.type = MIME_TYPES[extension];
+ }
+
+ music.load();
+
+}
+
+
+/* Attach the selected file to the birthday video */
+
+function loadVideo(){
+
+ const video = document.getElementById("birthdayVideo");
+
+ const file = findMediaFile("birthday-video","video");
+
+ if(!file){
+  console.warn("Birthday video not found.");
+  return;
+ }
+
+ const extension = getFileDetails(file.name).extension;
+
+ video.src = file.download_url;
+
+ if(MIME_TYPES[extension]){
+  video.type = MIME_TYPES[extension];
+ }
+
+ video.load();
+
+}
+
+
+/* Load all website media */
+
+async function loadAllMedia(){
+
+ try{
+
+  await fetchGitHubFiles();
+
+  const imageNames = [
+   "memory1",
+   "memory2",
+   "memory3",
+   "memory4",
+   "memory5",
+   "memory6",
+   "memory7",
+   "final-left",
+   "final-right"
+  ];
+
+  imageNames.forEach(loadImage);
+
+  loadSong();
+
+  loadVideo();
+
+  console.log("All available media has been detected.");
+
+ }catch(error){
+
+  console.error("Media loading error:",error);
+
  }
 
 }
 
 
-/* PAGE 3: THE ESCAPING NO WAY BUTTON */
+/* Start media detection when the page loads */
 
-function runAway(event) {
+document.addEventListener("DOMContentLoaded",loadAllMedia);
 
- if (event) {
+
+/* ==========================================
+   PAGE NAVIGATION
+   ========================================== */
+
+let currentPage = 0;
+
+function goToPage(number){
+
+ currentPage = number;
+
+ document.getElementById("slider").style.transform =
+  `translateX(-${number * 100}vw)`;
+
+ if(number === 1){
+  document.getElementById("page2").scrollTop = 0;
+ }
+
+ if(number === 4){
+  document.getElementById("page5").scrollTop = 0;
+ }
+
+}
+
+
+/* ==========================================
+   PAGE 3: ESCAPING NO WAY BUTTON
+   ========================================== */
+
+function runAway(event){
+
+ if(event){
   event.preventDefault();
  }
 
- const btn = document.getElementById('noBtn');
+ const btn = document.getElementById("noBtn");
 
- const panel = document.querySelector('#page3 .panel');
-
- // Use the panel as the positioning reference.
- // Do NOT use fixed positioning inside the transformed slider.
+ const panel = document.querySelector("#page3 .panel");
 
  const maxX = panel.clientWidth - btn.offsetWidth - 20;
+
  const maxY = panel.clientHeight - btn.offsetHeight - 20;
 
- // Generate a new random position every time.
+ let randomX = Math.random() * Math.max(0,maxX);
 
- let randomX = Math.random() * Math.max(0, maxX);
- let randomY = Math.random() * Math.max(0, maxY);
-
- // Make sure the button does not repeatedly land
- // in exactly the same position.
+ let randomY = Math.random() * Math.max(0,maxY);
 
  const oldX = parseFloat(btn.style.left) || 0;
+
  const oldY = parseFloat(btn.style.top) || 0;
 
  let attempts = 0;
 
- while (
-  Math.abs(randomX - oldX) < 100 &&
-  Math.abs(randomY - oldY) < 70 &&
+ while(
+  Math.abs(randomX-oldX) < 100 &&
+  Math.abs(randomY-oldY) < 70 &&
   attempts < 30
- ) {
+ ){
 
-  randomX = Math.random() * Math.max(0, maxX);
-  randomY = Math.random() * Math.max(0, maxY);
+  randomX = Math.random() * Math<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9eb">
+<title>A little surprise for Sakshi ♡</title>
 
-  attempts++;
+<style>
+:root{
+  --pink:#e9bfc8;
+  --rose:#c98296;
+  --blue:#c8dce8;
+  --ink:#4c5262;
+  --cream:#fffaf3;
+  --paper:#fffdf8;
+  --shadow:0 18px 50px #6f60701c;
+}
 
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--ink);
+}
+
+body{
+ background:
+ radial-gradient(circle at 12% 15%,#f8dfe4 0,transparent 32%),
+ radial-gradient(circle at 88% 82%,#dceaf1 0,transparent 34%),
+ #f8f3ed;
+ overflow-x:hidden;
+}
+
+button{font:inherit;cursor:pointer}
+
+#slider{
+ display:flex;
+ width:500vw;
+ min-height:100vh;
+ transition:transform .85s cubic-bezier(.22,.8,.25,1);
+}
+
+.page{
+ width:100vw;
+ min-height:100vh;
+ flex:0 0 100vw;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:28px 18px;
+ position:relative;
+ overflow-y:auto;
+}
+
+.panel{
+ width:min(760px,100%);
+ background:#fffaf3ef;
+ border:1px solid #ffffffc9;
+ border-radius:28px;
+ padding:clamp(25px,5vw,55px);
+ box-shadow:var(--shadow);
+ text-align:center;
+ position:relative;
+}
+
+.eyebrow{
+ font:11px Arial,sans-serif;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ color:#ad7d8d;
+}
+
+h1{
+ font-size:clamp(32px,6vw,56px);
+ font-weight:normal;
+ line-height:1.12;
+ margin:14px 0;
+ color:#596174;
+}
+
+p{font-size:17px;line-height:1.7}
+
+.sub{color:#8b8490;font-size:14px}
+
+button.primary{
+ border:0;
+ border-radius:999px;
+ padding:14px 28px;
+ background:#c98296;
+ color:white;
+ letter-spacing:1.5px;
+ font:12px Arial,sans-serif;
+ font-weight:bold;
+ box-shadow:0 8px 18px #c9829638;
+ transition:.2s;
+}
+
+button.primary:hover{
+ transform:translateY(-3px);
+ background:#b96f86;
+}
+
+button.soft{
+ border:1px solid #d8c6ce;
+ border-radius:999px;
+ padding:13px 24px;
+ background:#fff;
+ color:#8b7180;
+ font:12px Arial,sans-serif;
+ letter-spacing:1px;
+}
+
+.decor{
+ position:absolute;
+ font-size:22px;
+ opacity:.65;
+}
+
+.d1{top:20px;left:25px}
+.d2{right:28px;bottom:22px}
+.d3{right:28px;top:22px}
+
+.envelope{
+ width:130px;
+ height:92px;
+ margin:26px auto 18px;
+ position:relative;
+ background:#e9cbd2;
+ border-radius:8px;
+ box-shadow:0 10px 22px #a77b8724;
+}
+
+.envelope:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:#f3dce1;
+ clip-path:polygon(0 0,50% 58%,100% 0);
+}
+
+.envelope:after{
+ content:"♡";
+ position:absolute;
+ left:0;
+ right:0;
+ top:35px;
+ font-size:25px;
+ color:#b9788c;
+}
+
+/* PAGE 2: TIMELINE */
+
+.timeline-panel{
+ max-width:900px;
+ padding:30px 24px;
+}
+
+.timeline-panel h1{
+ font-size:clamp(29px,5vw,43px);
+ margin-bottom:6px;
+}
+
+.timeline{
+ position:relative;
+ max-width:700px;
+ margin:30px auto 24px;
+ padding:5px 0;
+}
+
+.timeline:before{
+ content:"";
+ position:absolute;
+ left:50%;
+ top:0;
+ bottom:0;
+ width:3px;
+ transform:translateX(-50%);
+ background:linear-gradient(#e3b7c3,#b9d2df,#e3b7c3);
+ border-radius:5px;
+}
+
+.memory{
+ position:relative;
+ width:50%;
+ padding:0 35px 27px;
+}
+
+.memory:nth-child(odd){
+ margin-left:0;
+ text-align:right;
+}
+
+.memory:nth-child(even){
+ margin-left:50%;
+ text-align:left;
+}
+
+.memory:after{
+ content:"";
+ position:absolute;
+ top:18px;
+ width:13px;
+ height:13px;
+ border-radius:50%;
+ background:#c98296;
+ border:4px solid #fffaf3;
+ box-shadow:0 0 0 1px #d9b5c1;
+}
+
+.memory:nth-child(odd):after{right:-8px}
+.memory:nth-child(even):after{left:-8px}
+
+.memory img{
+ width:min(100%,245px);
+ height:150px;
+ object-fit:cover;
+ border-radius:13px;
+ border:6px solid white;
+ box-shadow:0 7px 20px #6153671b;
+ background:#f0e5e5;
+}
+
+.memory:nth-child(odd) img{transform:rotate(-2deg)}
+.memory:nth-child(even) img{transform:rotate(2deg)}
+
+.caption{
+ font-size:14px;
+ color:#817482;
+ margin:10px 0 0;
+ font-style:italic;
+}
+
+.timeline-actions{margin-top:10px}
+
+/* PAGE 3: AGEING ALLEGATIONS */
+
+#page3 .panel{
+ max-width:700px;
+ position:relative;
+}
+
+.age-stamp{
+ display:inline-block;
+ padding:8px 15px;
+ border:1px dashed #c98296;
+ border-radius:8px;
+ color:#b36f83;
+ font:11px Arial,sans-serif;
+ letter-spacing:2px;
+ transform:rotate(-3deg);
+}
+
+.button-row{
+ display:flex;
+ gap:14px;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ margin-top:28px;
+ min-height:65px;
+}
+
+#noBtn{
+ position:relative;
+ z-index:5;
+ transition:left .2s ease,top .2s ease,transform .2s ease;
+ touch-action:manipulation;
+}
+
+.correct{
+ color:#a56e83;
+ font-size:19px;
+ font-style:italic;
+ margin:25px 0 15px;
+ min-height:28px;
+}
+
+#revealBtn{display:none}
+
+/* PAGE 4: LETTER */
+
+#page4{padding:22px 16px}
+
+.final-layout{
+ width:min(1100px,100%);
+ display:grid;
+ grid-template-columns:minmax(100px,1fr) minmax(280px,1.45fr) minmax(100px,1fr);
+ gap:clamp(10px,3vw,30px);
+ align-items:center;
+}
+
+.polaroid{
+ background:white;
+ padding:10px 10px 25px;
+ box-shadow:0 12px 30px #62536a20;
+ border-radius:3px;
+}
+
+.polaroid img{
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ border:0;
+ display:block;
+ background:#eee1e4;
+}
+
+.polaroid.left{transform:rotate(-5deg)}
+.polaroid.right{transform:rotate(5deg)}
+
+.polaroid small{
+ display:block;
+ text-align:center;
+ padding-top:10px;
+ color:#96838d;
+ font-style:italic;
+}
+
+.letter-wrap{
+ perspective:1200px;
+ min-width:0;
+}
+
+.letter-paper{
+ background:var(--paper);
+ border:1px solid #eadfce;
+ box-shadow:0 18px 45px #61556b24;
+ padding:clamp(24px,4vw,42px);
+ min-height:470px;
+ transform-origin:top center;
+ transform:scaleY(.05);
+ opacity:.3;
+}
+
+.letter-paper.reveal{
+ animation:unfold 10s cubic-bezier(.2,.72,.2,1) forwards;
+}
+
+@keyframes unfold{
+ 0%{
+  transform:scaleY(.05) rotateX(-12deg);
+  opacity:.3;
+ }
+ 55%{
+  transform:scaleY(.62) rotateX(0);
+  opacity:1;
+ }
+ 100%{
+  transform:scaleY(1);
+  opacity:1;
+ }
+}
+
+.letter-inner{
+ opacity:0;
+ transition:opacity 1.5s ease;
+}
+
+.letter-inner.show{opacity:1}
+
+.letter-title{
+ font-size:26px;
+ color:#b9788c;
+ font-style:italic;
+ margin:0 0 20px;
+}
+
+.letter-body{
+ white-space:pre-line;
+ text-align:left;
+ font-size:16px;
+ line-height:1.9;
+ color:#66616b;
+ min-height:170px;
+}
+
+.signature{
+ text-align:right;
+ color:#b9788c;
+ font-style:italic;
+ margin-top:20px;
+}
+
+.music-row{
+ margin-top:18px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+.music-note{
+ font:11px Arial,sans-serif;
+ color:#8d8290;
+ letter-spacing:1px;
+}
+
+#musicButton{display:none}
+
+#letterStatus{
+ font-size:13px;
+ color:#9b8791;
+ margin-top:12px;
+ min-height:20px;
+}
+
+#letterNext{
+ display:none;
+ margin-top:14px;
+}
+
+/* PAGE 5: VIDEO */
+
+.video-panel{max-width:900px}
+
+.video-frame{
+ width:100%;
+ margin:25px auto 18px;
+ padding:12px;
+ background:#fff;
+ border:1px solid #eadde1;
+ border-radius:18px;
+ box-shadow:0 14px 35px #62536a20;
+}
+
+.video-frame video{
+ display:block;
+ width:100%;
+ max-height:62vh;
+ min-height:190px;
+ background:#e8e1e5;
+ border-radius:10px;
+ object-fit:contain;
+}
+
+.video-caption{
+ font-size:14px;
+ color:#8b8490;
+ margin:0 0 20px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width:650px){
+
+ .page{padding:18px 12px}
+
+ .timeline-panel{padding:25px 12px}
+
+ .timeline{margin:24px auto}
+
+ .memory{padding:0 19px 24px}
+
+ .memory img{
+  height:112px;
+  border-width:4px;
  }
 
- // Move the button to its new position.
+ .caption{font-size:12px}
 
- btn.style.position = 'absolute';
- btn.style.left = randomX + 'px';
- btn.style.top = randomY + 'px';
+ .final-layout{
+  grid-template-columns:1fr 1.7fr 1fr;
+  gap:7px;
+ }
+
+ .polaroid{padding:5px 5px 16px}
+
+ .polaroid img{height:105px}
+
+ .polaroid small{
+  font-size:9px;
+  padding-top:6px;
+ }
+
+ .letter-paper{
+  padding:20px 15px;
+  min-height:440px;
+ }
+
+ .letter-title{font-size:21px}
+
+ .letter-body{
+  font-size:13px;
+  line-height:1.75;
+ }
+
+ .video-frame{padding:7px}
+}
+
+@media(max-width:390px){
+
+ .final-layout{grid-template-columns:1fr}
+
+ .polaroid{display:none}
+
+ .letter-paper{min-height:420px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="slider">
+
+<!-- PAGE 1: ANONYMOUS LETTER -->
+
+<section class="page" id="page1">
+ <div class="panel">
+
+  <span class="decor d1">✦</span>
+  <span class="decor d2">♡</span>
+  <span class="decor d3">✧</span>
+
+  <div class="eyebrow">A little something for you</div>
+
+  <div class="envelope"></div>
+
+  <h1>You have an<br>anonymous letter.</h1>
+
+  <p>
+   Someone has left a little surprise for you.<br>
+   Curiosity looks good on you, so let's begin.
+  </p>
+
+  <button class="primary" onclick="goToPage(1)">
+   CONTINUE&nbsp; →
+  </button>
+
+  <p class="sub">A tiny adventure awaits ♡</p>
+
+ </div>
+</section>
+
+
+<!-- PAGE 2: SEVEN-MEMORY TIMELINE -->
+
+<section class="page" id="page2">
+ <div class="panel timeline-panel">
+
+  <div class="eyebrow">A collection of little moments</div>
+
+  <h1>Sakshi &amp; Me, Over the Years ♡</h1>
+
+  <p class="sub">
+   Seven memories. Countless laughs. One very questionable friendship.
+  </p>
+
+  <div class="timeline">
+
+   <div class="memory">
+    <img data-asset="memory1" alt="Memory 1">
+    <div class="caption">The beginning of our chaos ♡</div>
+   </div>
+
+   <div class="memory">
+    <img data-asset="memory2" alt="Memory 2">
+    <div class="caption">A moment worth keeping</div>
+   </div>
+
+   <div class="memory">
+    <img data-asset="memory3" alt="Memory 3">
+    <div class="caption">Proof that we were this silly</div>
+   </div>
+
+   <div class="memory">
+    <img data-asset="memory4" alt="Memory 4">
+    <div class="caption">One for the memory book</div>
+   </div>
+
+   <div class="memory">
+    <img data-asset="memory5" alt="Memory 5">
+    <div class="caption">The laughter says it all</div>
+   </div>
+
+   <div class="memory">
+    <img data-asset="memory6" alt="Memory 6">
+    <div class="caption">Another favourite chapter</div>
+   </div>
+
+   <div class="memory">
+    <img data-asset="memory7" alt="Memory 7">
+    <div class="caption">And we're still making memories</div>
+   </div>
+
+  </div>
+
+  <div class="timeline-actions">
+   <button class="primary" onclick="goToPage(2)">
+    NEXT&nbsp; →
+   </button>
+  </div>
+
+ </div>
+</section>
+
+
+<!-- PAGE 3: THE AGEING ALLEGATIONS -->
+
+<section class="page" id="page3">
+ <div class="panel">
+
+  <div class="age-stamp">
+   OFFICIAL BIRTHDAY NOTICE
+  </div>
+
+  <div style="font-size:42px;margin:22px 0 5px">
+   🎂
+  </div>
+
+  <div class="eyebrow">A very serious announcement</div>
+
+  <h1>YOU ARE GETTING OLDER.</h1>
+
+  <p>Let's face the facts, Sakshi.</p>
+
+  <p>
+   Your age is increasing, your responsibilities are multiplying,
+   and apparently those imaginary wrinkles are loading too.
+  </p>
+
+  <p><strong>There is only one correct response.</strong></p>
+
+  <div class="button-row">
+
+   <button class="primary" onclick="acceptTruth()">
+    I AGREE
+   </button>
+
+   <button
+    class="soft"
+    id="noBtn"
+    onpointerenter="if(event.pointerType==='mouse')runAway(event)"
+    onpointerdown="if(event.pointerType!=='touch')runAway(event)"
+    ontouchstart="runAway(event)"
+    onclick="runAway(event)"
+   >
+    NO WAY!
+   </button>
+
+  </div>
+
+  <div class="correct" id="correctMessage"></div>
+
+  <button
+   class="primary"
+   id="revealBtn"
+   onclick="revealLetter()"
+  >
+   REVEAL THE LETTER ♡
+  </button>
+
+ </div>
+</section>
+
+
+<!-- PAGE 4: LETTER + SONG -->
+
+<section class="page" id="page4">
+
+ <div class="final-layout">
+
+  <div class="polaroid left">
+   <img data-asset="final-left" alt="A favourite photo">
+   <small>one little memory ♡</small>
+  </div>
+
+  <div class="letter-wrap">
+
+   <div class="letter-paper" id="letterPaper">
+
+    <div class="letter-inner" id="letterInner">
+
+     <div class="eyebrow">A note, just for you</div>
+
+     <h2 class="letter-title">Dear Sakshi,</h2>
+
+     <!-- REPLACE WITH YOUR PERSONAL LETTER -->
+
+     <div class="letter-body" id="letterText">Write your letter here.
+
+You can replace this text with your own birthday message. Keep the line breaks if you want separate paragraphs.
+
+Here's to more memories, more laughter, and many more birthdays!</div>
+
+     <div class="signature">
+      With love,<br>
+      Your favourite human ♡
+     </div>
+
+    </div>
+
+   </div>
+
+   <div class="music-row">
+
+    <span class="music-note">
+     A LITTLE MUSIC FOR THIS MOMENT
+    </span>
+
+    <button
+     class="soft"
+     id="musicButton"
+     onclick="toggleMusic()"
+    >
+     Ⅱ&nbsp; PAUSE MUSIC
+    </button>
+
+   </div>
+
+   <div id="letterStatus">
+    Your letter is on its way…
+   </div>
+
+   <button
+    class="primary"
+    id="letterNext"
+    onclick="goToPage(4)"
+   >
+    NEXT&nbsp; →
+   </button>
+
+  </div>
+
+  <div class="polaroid right">
+   <img data-asset="final-right" alt="Another favourite photo">
+   <small>and another ♡</small>
+  </div>
+
+ </div>
+
+ <audio id="birthdaySong" preload="auto"></audio>
+
+</section>
+
+
+<!-- PAGE 5: BIRTHDAY VIDEO -->
+
+<section class="page" id="page5">
+ <div class="panel video-panel">
+
+  <span class="decor d1">✦</span>
+  <span class="decor d3">♡</span>
+
+  <div class="eyebrow">One last surprise</div>
+
+  <h1>
+   Of course, we didn't forget about your birthday video! ♡
+  </h1>
+
+  <p class="video-caption">
+   A little video made especially for you.
+   Press play when you're ready.
+  </p>
+
+  <div class="video-frame">
+
+   <video
+    id="birthdayVideo"
+    controls
+    playsinline
+    preload="metadata"
+   >
+    Your browser does not support this video.
+   </video>
+
+  </div>
+
+  <p class="sub">
+   Made with memories, laughter &amp; lots of love ♡
+  </p>
+
+ </div>
+</section>
+
+</div>
+
+
+<script>
+
+/* ==========================================
+   GITHUB REPOSITORY CONFIGURATION
+   ==========================================
+
+   Replace these four settings with your details.
+
+   OWNER       = Your GitHub username
+   REPO        = Your repository name
+   BRANCH      = Usually main
+   ASSET_FOLDER= Folder containing your media.
+                 Leave empty if media files are
+                 uploaded beside index.html.
+
+   ========================================== */
+
+const GITHUB_CONFIG = {
+
+ OWNER: "YOUR_GITHUB_USERNAME",
+
+ REPO: "YOUR_REPOSITORY_NAME",
+
+ BRANCH: "main",
+
+ ASSET_FOLDER: ""
+
+};
+
+
+/* ==========================================
+   AUTOMATIC MEDIA EXTENSION DETECTION
+   ========================================== */
+
+/*
+   The code searches GitHub for the exact filename
+   before its extension.
+
+   Example:
+   memory1.jpg
+   memory1.jpeg
+   memory1.png
+   memory1.webp
+
+   All are recognised as memory1.
+
+   No extension needs to be written here.
+*/
+
+const MEDIA_PREFERENCES = {
+
+ image: [
+  "webp","jpg","jpeg","png","avif","gif",
+  "bmp","svg","jfif","tif","tiff"
+ ],
+
+ audio: [
+  "mp3","m4a","wav","ogg","oga","opus",
+  "aac","flac","wma"
+ ],
+
+ video: [
+  "mp4","webm","ogv","mov","m4v",
+  "avi","mkv","3gp"
+ ]
+
+};
+
+
+/* Browser-recognised media MIME types */
+
+const MIME_TYPES = {
+
+ mp3:"audio/mpeg",
+ m4a:"audio/mp4",
+ wav:"audio/wav",
+ ogg:"audio/ogg",
+ oga:"audio/ogg",
+ opus:"audio/ogg",
+ aac:"audio/aac",
+ flac:"audio/flac",
+ wma:"audio/x-ms-wma",
+
+ mp4:"video/mp4",
+ webm:"video/webm",
+ ogv:"video/ogg",
+ mov:"video/quicktime",
+ m4v:"video/mp4",
+ avi:"video/x-msvideo",
+ mkv:"video/x-matroska",
+ "3gp":"video/3gpp"
+
+};
+
+
+let githubFiles = [];
+
+
+/* Construct GitHub API URL */
+
+function getGitHubAPIURL(){
+
+ const folder = GITHUB_CONFIG.ASSET_FOLDER
+  .split("/")
+  .filter(Boolean)
+  .map(encodeURIComponent)
+  .join("/");
+
+ return (
+  `https://api.github.com/repos/` +
+  `${encodeURIComponent(GITHUB_CONFIG.OWNER)}/` +
+  `${encodeURIComponent(GITHUB_CONFIG.REPO)}/contents` +
+  (folder ? `/${folder}` : "") +
+  `?ref=${encodeURIComponent(GITHUB_CONFIG.BRANCH)}`
+ );
 
 }
 
 
-/* I AGREE BUTTON */
+/* Fetch all files from the configured folder */
 
-function acceptTruth() {
+async function fetchGitHubFiles(){
 
- document.getElementById('correctMessage').textContent =
- "That's the correct answer! You may proceed. ♡";
+ if(
+  GITHUB_CONFIG.OWNER === "YOUR_GITHUB_USERNAME" ||
+  GITHUB_CONFIG.REPO === "YOUR_REPOSITORY_NAME"
+ ){
+  throw new Error("GitHub repository details have not been configured.");
+ }
 
- document.getElementById('revealBtn').style.display =
- 'inline-block';
+ const response = await fetch(getGitHubAPIURL());
 
- document.getElementById('noBtn').style.display =
- 'none';
+ if(!response.ok){
+  throw new Error(
+   "GitHub could not provide the file list. Check your repository settings."
+  );
+ }
+
+ const files = await response.json();
+
+ if(!Array.isArray(files)){
+  throw new Error("The configured GitHub folder could not be read.");
+ }
+
+ githubFiles = files.filter(file => file.type === "file");
 
 }
 
 
-/* PAGE 4: LETTER REVEAL */
+/* Extract filename and extension */
 
-function revealLetter() {
+function getFileDetails(filename){
 
- goToPage(3);
+ const lastDot = filename.lastIndexOf(".");
 
- const paper = document.getElementById('letterPaper');
+ if(lastDot <= 0){
+  return {
+   name:filename.toLowerCase(),
+   extension:""
+  };
+ }
 
- const inner = document.getElementById('letterInner');
+ return {
+  name:filename.slice(0,lastDot).toLowerCase(),
+  extension:filename.slice(lastDot+1).toLowerCase()
+ };
 
- const status = document.getElementById('letterStatus');
+}
 
- const music = document.getElementById('birthdaySong');
 
- const musicButton = document.getElementById('musicButton');
+/* Find a file by its name, regardless of extension */
 
- const nextButton = document.getElementById('letterNext');
+function findMediaFile(baseName,kind){
 
- paper.classList.remove('reveal');
+ const matches = githubFiles.filter(file => {
 
- inner.classList.remove('show');
+  const details = getFileDetails(file.name);
 
- nextButton.style.display = 'none';
-
- void paper.offsetWidth;
-
- paper.classList.add('reveal');
-
- status.textContent = 'Unfolding a little surprise…';
-
- musicButton.style.display = 'inline-block';
-
- music.currentTime = 0;
-
- music.play().then(() => {
-
-  musicButton.textContent = 'Ⅱ  PAUSE MUSIC';
-
- }).catch(() => {
-
-  status.textContent =
-  'Your letter is unfolding. Tap play music if autoplay was blocked.';
-
-  musicButton.textContent = '▶  PLAY MUSIC';
+  return details.name === baseName.toLowerCase();
 
  });
 
+ if(matches.length === 0){
+  return null;
+ }
 
- // Letter appears after 7 seconds.
+ const preferences = MEDIA_PREFERENCES[kind] || [];
 
- setTimeout(() => {
+ matches.sort((a,b) => {
 
-  inner.classList.add('show');
+  const extA = getFileDetails(a.name).extension;
+  const extB = getFileDetails(b.name).extension;
 
-  status.textContent =
-  'A little note, from me to you ♡';
+  const indexA = preferences.indexOf(extA);
+  const indexB = preferences.indexOf(extB);
 
- }, 7000);
+  const rankA = indexA === -1 ? 999 : indexA;
+  const rankB = indexB === -1 ? 999 : indexB;
 
+  return rankA-rankB;
 
- // Next button appears after 10 seconds.
+ });
 
- setTimeout(() => {
-
-  nextButton.style.display = 'inline-block';
-
- }, 10000);
+ return matches[0];
 
 }
 
 
-/* MUSIC CONTROLS */
+/* Attach the selected file to an image */
 
-function toggleMusic() {
+function loadImage(baseName){
 
- const music = document.getElementById('birthdaySong');
+ const image = document.querySelector(
+  `[data-asset="${baseName}"]`
+ );
 
- const btn = document.getElementById('musicButton');
+ const file = findMediaFile(baseName,"image");
 
- if (music.paused) {
+ if(!image){
+  return;
+ }
 
-  music.play().then(() => {
+ if(!file){
+  console.warn("Image not found:",baseName);
+  image.alt = baseName + " could not be found";
+  return;
+ }
 
-   btn.textContent = 'Ⅱ  PAUSE MUSIC';
+ image.src = file.download_url;
 
-  }).catch(() => {});
+}
 
- } else {
 
-  music.pause();
+/* Attach the selected file to the birthday song */
 
-  btn.textContent = '▶  PLAY MUSIC';
+function loadSong(){
+
+ const music = document.getElementById("birthdaySong");
+
+ const file = findMediaFile("song","audio");
+
+ if(!file){
+  console.warn("Birthday song not found.");
+  return;
+ }
+
+ const extension = getFileDetails(file.name).extension;
+
+ music.src = file.download_url;
+
+ if(MIME_TYPES[extension]){
+  music.type = MIME_TYPES[extension];
+ }
+
+ music.load();
+
+}
+
+
+/* Attach the selected file to the birthday video */
+
+function loadVideo(){
+
+ const video = document.getElementById("birthdayVideo");
+
+ const file = findMediaFile("birthday-video","video");
+
+ if(!file){
+  console.warn("Birthday video not found.");
+  return;
+ }
+
+ const extension = getFileDetails(file.name).extension;
+
+ video.src = file.download_url;
+
+ if(MIME_TYPES[extension]){
+  video.type = MIME_TYPES[extension];
+ }
+
+ video.load();
+
+}
+
+
+/* Load all website media */
+
+async function loadAllMedia(){
+
+ try{
+
+  await fetchGitHubFiles();
+
+  const imageNames = [
+   "memory1",
+   "memory2",
+   "memory3",
+   "memory4",
+   "memory5",
+   "memory6",
+   "memory7",
+   "final-left",
+   "final-right"
+  ];
+
+  imageNames.forEach(loadImage);
+
+  loadSong();
+
+  loadVideo();
+
+  console.log("All available media has been detected.");
+
+ }catch(error){
+
+  console.error("Media loading error:",error);
 
  }
 
 }
 
-</script>
 
-</body>
-</html>
+/* Start media detection when the page loads */
+
+document.addEventListener("DOMContentLoaded",loadAllMedia);
+
+
+/* ==========================================
+   PAGE NAVIGATION
+   ========================================== */
+
+let currentPage = 0;
+
+function goToPage(number){
+
+ currentPage = number;
+
+ document.getElementById("slider").style.transform =
+  `translateX(-${number * 100}vw)`;
+
+ if(number === 1){
+  document.getElementById("page2").scrollTop = 0;
+ }
+
+ if(number === 4){
+  document.getElementById("page5").scrollTop = 0;
+ }
+
+}
+
+
+/* ==========================================
+   PAGE 3: ESCAPING NO WAY BUTTON
+   ========================================== */
+
+function runAway(event){
+
+ if(event){
+  event.preventDefault();
+ }
+
+ const btn = document.getElementById("noBtn");
+
+ const panel = document.querySelector("#page3 .panel");
+
+ const maxX = panel.clientWidth - btn.offsetWidth - 20;
+
+ const maxY = panel.clientHeight - btn.offsetHeight - 20;
+
+ let randomX = Math.random() * Math.max(0,maxX);
+
+ let randomY = Math.random() * Math.max(0,maxY);
+
+ const oldX = parseFloat(btn.style.left) || 0;
+
+ const oldY = parseFloat(btn.style.top) || 0;
+
+ let attempts = 0;
+
+ while(
+  Math.abs(randomX-oldX) < 100 &&
+  Math.abs(randomY-oldY) < 70 &&
+  attempts < 30
+ ){
+
+  randomX = Math.random() * Math
